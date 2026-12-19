@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Особенный подарок</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:system-ui,Arial;background:radial-gradient(circle at 20% 20%,#ffb6d2,transparent 35%),radial-gradient(circle at 80% 80%,#b7b8ff,transparent 38%),linear-gradient(135deg,#fff0f6,#eeeaff);color:#32243b}
+.card{width:min(90vw,620px);padding:48px 28px;text-align:center;background:#ffffffc9;border:1px solid #fff;border-radius:30px;box-shadow:0 25px 80px #74508030;backdrop-filter:blur(12px);animation:pop .8s cubic-bezier(.2,.8,.2,1)}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.15;margin:12px 0 18px}.sub{font-size:18px;color:#68566e}.heart{font-size:52px;animation:pulse 1.4s infinite}
+a,button{display:inline-block;margin-top:24px;padding:14px 22px;border:0;border-radius:999px;background:#6c4bd2;color:white;text-decoration:none;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #6c4bd255}
+.float{position:fixed;inset:0;pointer-events:none}.float span{position:absolute;bottom:-40px;font-size:22px;animation:rise linear infinite;opacity:.65}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.16)}}@keyframes pop{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+</style></head>
+<body><div class="float" id="float"></div><main class="card">
+<div class="heart">🎁</div>
+<h1>Подарок еблану, которому я пишу каждый день</h1>
+<p class="sub">(не обижайся пж ❤️)</p>
+<p>Ты думал, тут будет что-то полезное? Не сегодня 😎</p>
+<a href="winlocker.html">Открыть второй подарок →</a>
+</main>
+<script>
+const f=document.querySelector('#float');for(let i=0;i<24;i++){let s=document.createElement('span');s.textContent=['💗','✨','🎉','💜'][i%4];s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';f.append(s)}
+</script></body></html>

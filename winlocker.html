@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+:root{--pink:#ed00f5;--pink-dim:#8f008f}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
+body{font-family:"Courier New",monospace;color:var(--pink)}
+.stage{position:relative;width:100vw;height:100vh;background:#000;overflow:hidden}
+.timer{position:absolute;right:4.2%;top:7.5%;font-size:clamp(7px,.8vw,10px);line-height:1.35;text-align:center;color:#bd00c9;text-shadow:0 0 5px #a000ad}
+.hourglass{position:absolute;left:2.5%;top:7%;font-size:20px;color:#bbb;opacity:.8}
+.dialog{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(33vw,310px);min-width:245px;
+ border:1px solid var(--pink-dim);
+ box-shadow:0 0 3px #8d008d;
+ padding:0 7px 7px;background:#000;
+}
+.caption{
+ position:relative;top:-10px;margin:0 auto -5px;
+ width:43%;height:13px;display:grid;place-items:center;
+ background:var(--pink);color:#160016;
+ font-size:8px;font-weight:bold;white-space:nowrap;
+}
+.copy{font-size:clamp(7px,.78vw,9px);line-height:1.28;color:#d000dc;min-height:84px;overflow:hidden}
+.copy p{margin:3px 0}
+.label{border-top:1px solid var(--pink-dim);border-bottom:1px solid var(--pink-dim);text-align:center;font-size:8px;padding:4px 0;color:#e000ed}
+.fill{height:13px;background:var(--pink);box-shadow:0 0 4px var(--pink);margin:3px 0 6px}
+.foot{font-size:7px;line-height:1.3;color:#b500c1;display:flex;justify-content:space-between}
+.overlay{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:86px;min-height:75px;border:1px solid var(--pink-dim);
+ background:#000;display:none;align-items:center;justify-content:center;
+ text-align:center;padding:7px;font-size:8px;line-height:1.4;
+ box-shadow:0 0 3px #8d008d;
+}
+.intro{position:absolute;inset:0;background:#ed00ed;display:grid;place-items:center;animation:intro 1.35s steps(2,end) forwards;z-index:5}
+.intro-content{display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro svg{width:180px;height:130px;opacity:.78;stroke:#280028;fill:none;stroke-width:1.5}
+.intro-text{font: bold 15px "Courier New",monospace;letter-spacing:3px;color:#280028;text-align:center}
+@keyframes intro{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(max-width:600px){
+ .dialog{width:74vw;min-width:0;padding:0 6px 6px}
+ .copy{font-size:7px;min-height:80px}
+ .caption{font-size:7px}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+ <div class="intro" aria-hidden="true">
+  <div class="intro-content">
+  <svg viewBox="0 0 180 130">
+   <path d="M12 65 Q90 -8 168 65 Q90 138 12 65Z"/>
+   <path d="M24 65 Q90 8 156 65 Q90 122 24 65Z"/>
+   <ellipse cx="90" cy="65" rx="27" ry="31"/>
+   <ellipse cx="90" cy="65" rx="12" ry="17"/>
+   <circle cx="90" cy="65" r="6"/>
+   <path d="M90 34 L90 20 M90 110 L90 96 M62 65 L48 65 M132 65 L118 65"/>
+   <path d="M18 65 Q90 -2 162 65" stroke-width="1"/>
+  </svg>
+  <div class="intro-text">ВАС ЗАМЕТИЛИ</div>
+  </div>
+ </div>
+ <div class="hourglass">⌛</div>
+ <div class="timer">До завершения<br><span id="count">02:59</span></div>
+ <section class="dialog" id="dialog">
+  <div class="caption">SYSTEM MESSAGE</div>
+  <div class="copy" id="copy">
+   <p>ВНИМАНИЕ: СИСТЕМНОЕ СООБЩЕНИЕ</p>
+   <p>Инициализация процесса завершена. На экране отображается демонстрационное уведомление.</p>
+   <p>Не закрывайте это окно до окончания визуальной последовательности.</p>
+   <p>Пожалуйста, ожидайте завершения текущего этапа.</p>
+  </div>
+  <div class="label">Идёт обработка данных</div>
+  <div class="fill" id="fill"></div>
+  <div class="foot"><span>STATUS: RUNNING</span><span id="percent">37%</span></div>
+  <div class="overlay" id="overlay">ПРОЦЕСС<br>ЗАВЕРШЁН</div>
+ </section>
+</main>
+<script>
+const fill=document.getElementById('fill');
+const percent=document.getElementById('percent');
+const count=document.getElementById('count');
+const overlay=document.getElementById('overlay');
+const copy=document.getElementById('copy');
+let value=37,remaining=179;
+const progress=setInterval(()=>{
+ value=Math.min(100,value+1);
+ fill.style.width=value+'%';
+ percent.textContent=value+'%';
+ if(value===100){clearInterval(progress)}
+},650);
+const clock=setInterval(()=>{
+ remaining=Math.max(0,remaining-1);
+ count.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+ if(remaining===0)clearInterval(clock);
+},1000);
+setTimeout(()=>{overlay.style.display='flex'},8500);
+setTimeout(()=>{
+ overlay.style.display='none';
+ copy.innerHTML='<p>Выполнение текущей операции завершено.</p><p>Все действия на этой странице являются визуальной имитацией в браузере.</p><p>Окно можно закрыть обычным способом.</p>';
+},12500);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')window.close()});
+</script>
+</body>
+</html>
